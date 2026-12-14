@@ -67,7 +67,7 @@
 .hd3 b{font:800 16px var(--h);display:block;color:var(--tint)}
 .hd3 small{font-size:12px;color:#1f9d5c;display:flex;align-items:center;gap:5px}
 .hd3 small::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf6b}
-.ph3 .msgs2{flex:1;max-height:none;margin:0;padding:14px 12px;background:transparent}
+.ph3 .msgs2{flex:1;max-height:none;margin:0;padding:14px 12px;background:transparent;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .ph3 .msgs2 .m.b{background:light-dark(#e9efeb,#1a2f25);color:var(--ink)}
 .ph3 .msgs2 .m.u{background:#0b6b43;color:#fff;border:0;border-bottom-right-radius:4px}
 .ph3 .msgs2 .m a{color:var(--tint)!important}

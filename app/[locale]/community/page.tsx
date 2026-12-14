@@ -51,11 +51,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
       <EnglishOnly>
 
       <section className="section" aria-labelledby="field-title">
-        <div className="w">
-          <h2 id="field-title" className="title max-w-[22ch]">A day at the hospital</h2>
-          <p className="mt-4 text-mute text-[18px] max-w-[56ch]">The long walk in, the wait in the heat, the paperwork. Every step is a reason someone might give up before they are seen.</p>
-        </div>
-        <ClipStrip />
+        <ClipStrip titleId="field-title" title="A day at the hospital" lede="The long walk in, the wait in the heat, the paperwork. Every step is a reason someone might give up before they are seen." />
       </section>
 
       {/* CAMPS: planned, split layout */}

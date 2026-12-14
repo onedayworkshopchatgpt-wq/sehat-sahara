@@ -125,7 +125,7 @@ export default function Hero() {
                 <div><b>Saathi</b><small>{t("online")}</small></div>
                 <span className="demo-tag"><span className="live" />{demo ? t("live") : t("yourTurn")}</span>
               </div>
-              <div className="msgs2" ref={box} aria-live="polite">
+              <div className="msgs2 no-scrollbar" ref={box} aria-live="polite">
                 {msgs.map((m, i) => (
                   <div key={i} className={`m ${m.who}`}>
                     {m.typing ? <span className="typing" aria-label="Saathi is typing"><i /><i /><i /></span> : m.text}

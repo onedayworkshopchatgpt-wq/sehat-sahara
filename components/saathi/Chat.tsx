@@ -50,7 +50,7 @@ export default function Chat() {
         {msgs.length > 0 && <button type="button" onClick={() => { setMsgs([]); setErr(""); }} className="min-h-11 px-3 rounded-xl font-display font-semibold text-[14.5px] hover:bg-alt">{t("clear")}</button>}
       </div>
 
-      <div ref={list} className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-4" role="log" aria-live="polite" aria-relevant="additions" aria-busy={busy}>
+      <div ref={list} className="no-scrollbar flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-4" role="log" aria-live="polite" aria-relevant="additions" aria-busy={busy}>
         <div className="max-w-[85%] rounded-2xl rounded-ss-md bg-alt px-4 py-3">{t("welcome")}</div>
         {msgs.length === 0 && (
           <div className="pt-2">

@@ -34,28 +34,35 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <LangNote />
       <EnglishOnly>
 
-      {/* ABOUT: a single statement beside a real field photo */}
+      {/* ABOUT: mission statement beside a real photo from a community session */}
       <section className="section" aria-labelledby="about-title">
-        <div className="w grid gap-12 md:grid-cols-[1fr_1fr] md:items-center">
+        <div className="w grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <Reveal>
             <p className="eyebrow">About Sehat Sahara AI</p>
-            <h2 id="about-title" className="title mt-4">Some health questions never get asked out loud.</h2>
-            <p className="mt-5 text-[18px] text-mute max-w-[52ch]">
-              In rural Sindh, a cough can go untested for months because of what neighbours might say. A girl may have no one to ask about her first period. We are a youth-led team from Sindh building Saathi, a private place to ask those questions in Sindhi, Roman Urdu or English.
+            <h2 id="about-title" className="title mt-4 !text-[clamp(28px,3vw,42px)] [&>span]:lg:whitespace-nowrap">
+              <span className="block">Health without shame.</span>
+              <span className="block">Knowledge without barriers.</span>
+              <span className="block text-tint">Care without judgement.</span>
+            </h2>
+            <p className="mt-5 font-display font-bold text-[19px]">Your health. Your questions. Your right to be heard.</p>
+            <p className="mt-5 text-[18px] text-mute max-w-[56ch]">
+              Sehat Sahara AI is a rural-focused, youth-led social health innovation initiative. We use artificial intelligence, local-language health education and community-based support to address health information inequality, HIV/AIDS and tuberculosis (TB) awareness, preventive healthcare and social stigma in underserved communities of Sindh, Pakistan.
             </p>
-            <p className="mt-4 text-[18px] text-mute max-w-[52ch]">
-              Saathi is not a doctor. It explains, it reassures, and it tells you when to see someone qualified.
+            <p className="mt-4 text-[18px] text-mute max-w-[56ch]">
+              We are building a bridge between communities that are often left out of healthcare conversations and the knowledge, confidence and support they deserve.
             </p>
+            <blockquote className="mt-7 border-s-4 border-g ps-5 max-w-[52ch]">
+              <p className="text-[15px] text-mute">Our work begins with a simple belief:</p>
+              <p className="mt-1 font-display font-bold text-[21px] leading-snug">No one should have to choose between protecting their dignity and seeking help for their health.</p>
+            </blockquote>
             <Link href="/work" className="mt-7 inline-flex min-h-11 items-center font-display font-bold text-tint underline underline-offset-4">Read about our work</Link>
           </Reveal>
           <Reveal delay={.1}>
             <figure className="relative">
-              <div className="relative aspect-[4/5] max-h-[560px] w-full overflow-hidden rounded-[28px]">
-                <Image src="/media/clip-0776.jpg" alt="A woman doctor seeing women patients at a hospital in Sindh" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px]">
+                <Image src="/media/community-session.jpg" alt="Women and girls sitting together in a circle in Sindh, listening to a facilitator during a community health session" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
               </div>
-              <figcaption className="absolute bottom-4 start-4 end-4 rounded-2xl bg-bg/92 backdrop-blur px-4 py-3 text-[15px]">
-                From our field footage at a hospital in Sindh.
-              </figcaption>
+              <figcaption className="mt-3 text-[15px] text-mute">From our community work in Sindh. Children&apos;s faces are blurred to protect their privacy.</figcaption>
             </figure>
           </Reveal>
         </div>

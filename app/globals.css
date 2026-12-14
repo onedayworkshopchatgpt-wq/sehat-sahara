@@ -77,6 +77,10 @@ p { text-wrap: pretty; }
 
 }
 
+/* Scrolls normally (touch, wheel, keys) without showing a scrollbar */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* Logo colours (components/brand/LogoMark.tsx) */
 .logo-ink { fill: light-dark(#0b1510, #ffffff); }
 .logo-cross { fill: light-dark(#1FA67A, #8EE3C0); }
