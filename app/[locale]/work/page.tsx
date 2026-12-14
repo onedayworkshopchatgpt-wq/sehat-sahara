@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
 import Reveal from "@/components/ui/Reveal";
 import CtaBand from "@/components/ui/CtaBand";
 import LangNote from "@/components/ui/LangNote";
+import EnglishOnly from "@/components/ui/EnglishOnly";
 import { STATS, TB_STUDY } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Our work", description: "Why health conversations are hard in rural Sindh, the evidence behind it, and the four areas Sehat Sahara AI works on.", alternates: { canonical: "/work" } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, "/work", { title: "Our work", description: "Why health conversations are hard in rural Sindh, the evidence behind it, and the four areas Sehat Sahara AI works on." });
+}
 
 const AREAS = [
   { h: "Digital health inclusion", p: "Reliable health information through Saathi on the web now, and later on WhatsApp, written in simple Sindhi, Urdu and Roman Urdu for rural women and young people.", img: "/media/clip-0767.jpg", alt: "Registration desk at a hospital in Sindh" },
@@ -33,8 +38,11 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
+      <EnglishOnly>
       <PageHead eyebrow="Our work" title="Health is not always an easy conversation in Sindh." lede="Access to care is shaped by more than hospitals. Family decisions, gender norms, money, distance and the fear of being judged all decide whether someone asks for help." />
+      </EnglishOnly>
       <LangNote />
+      <EnglishOnly>
 
       {/* REALITY: long-form prose, narrow column */}
       <section className="section" aria-labelledby="reality-title">
@@ -137,6 +145,7 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      </EnglishOnly>
       <CtaBand />
     </>
   );

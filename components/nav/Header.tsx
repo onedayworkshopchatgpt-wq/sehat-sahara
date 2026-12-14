@@ -5,6 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { NAV } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 import LangSwitch from "./LangSwitch";
+import LogoMark from "@/components/brand/LogoMark";
 
 export default function Header() {
   const t = useTranslations("nav");
@@ -25,7 +26,7 @@ export default function Header() {
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
-    const wide = () => { if (window.innerWidth >= 1024) setOpen(false); };
+    const wide = () => { if (window.innerWidth >= 1280) setOpen(false); };
     document.addEventListener("keydown", key); window.addEventListener("resize", wide);
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", key); window.removeEventListener("resize", wide); document.body.style.overflow = ""; };
@@ -34,13 +35,15 @@ export default function Header() {
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
+    <>
     <header className={`sticky top-0 z-50 h-20 transition-colors duration-300 ${onHero ? "bg-transparent text-white" : "bg-bg/92 text-ink backdrop-blur-md border-b border-line"}`}>
       <nav aria-label={t("primary")} className="w h-full flex items-center gap-3">
-        <Link href="/" className="font-display font-extrabold text-[21px] tracking-tight whitespace-nowrap min-h-11 flex items-center" aria-label="Sehat Sahara AI, home">
+        <Link href="/" className="font-display font-extrabold text-[21px] tracking-tight whitespace-nowrap min-h-11 flex items-center me-2" aria-label="Sehat Sahara AI, home" dir="ltr">
+          <LogoMark tone={onHero ? "white" : "color"} size={36} className="me-2" />
           Sehat Sahara <span className={onHero ? "text-lime" : "text-tint"}>&nbsp;AI</span>
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-1 mx-auto" role="list">
+        <ul className="hidden xl:flex items-center gap-1 mx-auto" role="list">
           {NAV.map(n => (
             <li key={n.href}>
               <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined}
@@ -51,11 +54,13 @@ export default function Header() {
           ))}
         </ul>
 
-        <div className="ms-auto lg:ms-0 flex items-center gap-1.5">
-          <LangSwitch onHero={onHero} />
-          <ThemeToggle onHero={onHero} />
-          <Link href="/saathi" className={`hidden sm:inline-flex btn !min-h-11 !px-5 !text-[15px] ${onHero ? "wt" : "p"}`}>{t("try")}</Link>
-          <button ref={btn} type="button" className={`lg:hidden inline-flex items-center justify-center size-11 rounded-xl ${onHero ? "hover:bg-white/12" : "hover:bg-alt"}`}
+        <div className="ms-auto xl:ms-0 flex items-center gap-1.5">
+          <div className="hidden sm:flex items-center gap-1.5">
+            <LangSwitch onHero={onHero} />
+            <ThemeToggle onHero={onHero} />
+          </div>
+          <Link href="/saathi" className={`hidden sm:inline-flex whitespace-nowrap btn !min-h-11 !px-5 !text-[15px] ${onHero ? "wt" : "p"}`}>{t("try")}</Link>
+          <button ref={btn} type="button" className={`xl:hidden inline-flex items-center justify-center size-11 rounded-xl ${onHero ? "hover:bg-white/12" : "hover:bg-alt"}`}
             aria-expanded={open} aria-controls={panelId} aria-label={open ? t("closeMenu") : t("openMenu")} onClick={() => setOpen(o => !o)}>
             <span aria-hidden="true" className="relative block w-5 h-3.5">
               <span className={`absolute left-0 h-0.5 w-5 rounded bg-current transition-transform ${open ? "top-1.5 rotate-45" : "top-0"}`} />
@@ -65,8 +70,10 @@ export default function Header() {
           </button>
         </div>
       </nav>
+    </header>
 
-      <div id={panelId} hidden={!open} className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-bg text-ink border-t border-line overflow-y-auto">
+      {/* Outside <header>: the header's backdrop blur would otherwise trap this fixed panel inside it */}
+      <div id={panelId} hidden={!open} className="xl:hidden fixed z-40 inset-x-0 top-20 bottom-0 bg-bg text-ink border-t border-line overflow-y-auto">
         <ul className="w py-4 flex flex-col" role="list">
           {NAV.map(n => (
             <li key={n.href} className="border-b border-line">
@@ -77,8 +84,12 @@ export default function Header() {
             </li>
           ))}
           <li className="pt-6"><Link href="/saathi" className="btn p w-full">{t("try")}</Link></li>
+          <li className="sm:hidden pt-6 flex items-center justify-between gap-3">
+            <LangSwitch onHero={false} />
+            <ThemeToggle onHero={false} />
+          </li>
         </ul>
       </div>
-    </header>
+    </>
   );
 }

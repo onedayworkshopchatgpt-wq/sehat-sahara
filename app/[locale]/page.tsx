@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Hero from "@/components/hero/Hero";
@@ -6,6 +9,7 @@ import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import CtaBand from "@/components/ui/CtaBand";
 import LangNote from "@/components/ui/LangNote";
+import EnglishOnly from "@/components/ui/EnglishOnly";
 
 const CHIPS = ["Periods and puberty", "Reproductive health", "Mental wellbeing", "Heat and clean water", "Nutrition", "Preventive health"];
 
@@ -15,6 +19,11 @@ const STEPS = [
   { n: "03", h: "Know your next step", p: "When something needs a doctor or a test, Saathi says so. In an emergency it points you to 1122." },
 ];
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, "/", { description: SITE.description });
+}
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -23,6 +32,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <Hero />
       <LangNote />
+      <EnglishOnly>
 
       {/* ABOUT: a single statement beside a real field photo */}
       <section className="section" aria-labelledby="about-title">
@@ -70,7 +80,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[.9fr_1.1fr] items-stretch">
             <Reveal className="rounded-3xl border-2 border-dashed border-[light-dark(#c9c0f0,#3b3360)] bg-card p-6 md:p-8">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-display font-bold text-lg">What a care result could look like</h3>
                 <Status kind="demo" />
               </div>
@@ -155,6 +165,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      </EnglishOnly>
       <CtaBand />
     </>
   );

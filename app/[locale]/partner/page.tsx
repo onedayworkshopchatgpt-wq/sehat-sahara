@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
 import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import LangNote from "@/components/ui/LangNote";
+import EnglishOnly from "@/components/ui/EnglishOnly";
 import ContactForm from "@/components/sections/ContactForm";
 import { SITE } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
 
-export const metadata: Metadata = { title: "Partner with us", description: "Fund or partner with Sehat Sahara AI: Saathi, Sindhi-language health content, and community health camps. Contact our team.", alternates: { canonical: "/partner" } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, "/partner", { title: "Partner with us", description: "Fund or partner with Sehat Sahara AI: Saathi, Sindhi-language health content, and community health camps. Contact our team." });
+}
 
 const AREAS = [
   { n: "01", h: "Build Saathi responsibly", p: "A reviewed health model, safety testing, WhatsApp and voice access, and Sindhi content checked by native speakers and clinicians.", tag: "pilot" as const },
@@ -35,8 +40,11 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
+      <EnglishOnly>
       <PageHead eyebrow="Partner with us" title="Invest in a different approach to community health." lede="We are looking for funders, health providers, researchers and volunteers who believe that care starts with knowledge, dignity and trust." />
+      </EnglishOnly>
       <LangNote />
+      <EnglishOnly>
 
       {/* THREE INVESTMENT AREAS: stacked rows with big numerals */}
       <section className="section" aria-labelledby="inv-title">
@@ -101,6 +109,7 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
           <div className="relative rounded-[28px] bg-card border border-line p-6 md:p-9"><ContactForm /></div>
         </div>
       </section>
+      </EnglishOnly>
     </>
   );
 }

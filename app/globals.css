@@ -77,6 +77,12 @@ p { text-wrap: pretty; }
 
 }
 
+/* Scroll reveal (components/ui/Reveal.tsx): hidden only when JS has run and motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv { transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
+  .js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }

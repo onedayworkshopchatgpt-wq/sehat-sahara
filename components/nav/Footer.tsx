@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
+import LogoMark from "@/components/brand/LogoMark";
 
 export default async function Footer() {
   const t = await getTranslations("footer");
@@ -9,7 +10,7 @@ export default async function Footer() {
     <footer className="bg-foot text-[#cfe6d9] mt-0">
       <div className="w py-16 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display font-extrabold text-2xl text-white">Sehat Sahara <span className="text-lime">AI</span></p>
+          <p className="font-display font-extrabold text-2xl text-white flex items-center gap-3" dir="ltr"><LogoMark tone="white" size={44} /><span>Sehat Sahara <span className="text-lime">AI</span></span></p>
           <p className="mt-3 max-w-[38ch]">{t("tag")}</p>
           <p className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white/8 px-4 py-3 font-display font-bold text-white">
             <span aria-hidden="true" className="size-2 rounded-full bg-[#ff6b5b]" />{t("emergency")}
@@ -34,7 +35,7 @@ export default async function Footer() {
       <div className="border-t border-white/10">
         <div className="w py-6 flex flex-col md:flex-row gap-3 md:items-center justify-between text-[14.5px] text-[#9fc2b0]">
           <p className="max-w-[80ch]">{t("disclaimer")}</p>
-          <p className="whitespace-nowrap">© {new Date().getFullYear()} Sehat Sahara AI</p>
+          <p className="whitespace-nowrap shrink-0">© {new Date().getFullYear()} Sehat Sahara AI</p>
         </div>
       </div>
     </footer>

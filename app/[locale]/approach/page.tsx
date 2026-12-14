@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import PageHead from "@/components/ui/PageHead";
@@ -6,8 +7,12 @@ import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import CtaBand from "@/components/ui/CtaBand";
 import LangNote from "@/components/ui/LangNote";
+import EnglishOnly from "@/components/ui/EnglishOnly";
 
-export const metadata: Metadata = { title: "Vision and impact", description: "What the Sehat Sahara app should change for people, our Now, Next and Later roadmap, and how we will measure impact honestly.", alternates: { canonical: "/approach" } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, "/approach", { title: "Vision and impact", description: "What the Sehat Sahara app should change for people, our Now, Next and Later roadmap, and how we will measure impact honestly." });
+}
 
 const OUTCOMES = [
   { h: "Someone asks the question they were afraid to ask", p: "In their own language, without giving their name." },
@@ -36,8 +41,11 @@ export default async function Approach({ params }: { params: Promise<{ locale: s
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
+      <EnglishOnly>
       <PageHead eyebrow="Vision and impact" title="From a web chat to a health companion people trust." lede="We are early. This page sets out what we want the Sehat Sahara app to change, the order we plan to build it in, and how we will measure it without overstating anything." />
+      </EnglishOnly>
       <LangNote />
+      <EnglishOnly>
 
       {/* OUTCOMES: large numbered list */}
       <section className="section" aria-labelledby="out-title">
@@ -111,6 +119,7 @@ export default async function Approach({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      </EnglishOnly>
       <CtaBand />
     </>
   );

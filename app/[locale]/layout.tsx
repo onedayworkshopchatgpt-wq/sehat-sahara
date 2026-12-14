@@ -25,15 +25,24 @@ export async function generateMetadata(): Promise<Metadata> {
     description: SITE.description,
     applicationName: SITE.name,
     manifest: "/manifest.webmanifest",
-    alternates: { canonical: "/", languages: { en: "/", "ur-Latn": "/roman", sd: "/sd" } },
-    openGraph: { type: "website", siteName: SITE.name, url: SITE.url, title: "Sehat Sahara AI", description: SITE.description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sehat Sahara AI" }] },
+    openGraph: { type: "website", siteName: SITE.name, title: "Sehat Sahara AI", description: SITE.description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sehat Sahara AI" }] },
     twitter: { card: "summary_large_image", title: "Sehat Sahara AI", description: SITE.description, images: ["/og.jpg"] },
     icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   };
 }
 
+/* Structured data for search engines: who we are and the site itself */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png`, description: SITE.description,
+      areaServed: { "@type": "AdministrativeArea", name: "Sindh, Pakistan" }, ...(SITE.email ? { email: SITE.email } : {}) },
+    { "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: SITE.url, publisher: { "@id": `${SITE.url}/#org` }, inLanguage: ["en", "ur-Latn", "sd"] },
+  ],
+};
+
 /* Applies the saved theme before paint so there is no flash */
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -48,6 +57,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <a className="skip" href="#main">{t("skip")}</a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">{children}</main>
