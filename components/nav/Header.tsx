@@ -5,7 +5,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { NAV } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 import LangSwitch from "./LangSwitch";
-import LogoMark from "@/components/brand/LogoMark";
+import LogoMark, { AiBadge } from "@/components/brand/LogoMark";
 
 export default function Header() {
   const t = useTranslations("nav");
@@ -39,8 +39,8 @@ export default function Header() {
     <header className={`sticky top-0 z-50 h-20 transition-colors duration-300 ${onHero ? "bg-transparent text-white" : "bg-bg/92 text-ink backdrop-blur-md border-b border-line"}`}>
       <nav aria-label={t("primary")} className="w h-full flex items-center gap-3">
         <Link href="/" className="font-display font-extrabold text-[21px] tracking-tight whitespace-nowrap min-h-11 flex items-center me-2" aria-label="Sehat Sahara AI, home" dir="ltr">
-          <LogoMark tone={onHero ? "white" : "color"} size={36} className="me-2" />
-          Sehat Sahara <span className={onHero ? "text-lime" : "text-tint"}>&nbsp;AI</span>
+          <LogoMark tone={onHero ? "white" : "auto"} size={34} className="me-2.5" />
+          Sehat Sahara<AiBadge onGreen={onHero} />
         </Link>
 
         <ul className="hidden xl:flex items-center gap-1 mx-auto" role="list">

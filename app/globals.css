@@ -77,6 +77,13 @@ p { text-wrap: pretty; }
 
 }
 
+/* Logo colours (components/brand/LogoMark.tsx) */
+.logo-ink { fill: light-dark(#0b1510, #ffffff); }
+.logo-cross { fill: light-dark(#1FA67A, #8EE3C0); }
+.logo-ink-white { fill: #ffffff; }
+.logo-cross-white { fill: #8EE3C0; }
+.logo-spark { fill: #F2A93B; }
+
 /* Scroll reveal (components/ui/Reveal.tsx): hidden only when JS has run and motion is allowed */
 @media (prefers-reduced-motion: no-preference) {
   .js .rv { transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1); }
