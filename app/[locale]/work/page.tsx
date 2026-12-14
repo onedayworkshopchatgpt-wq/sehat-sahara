@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const AREAS = [
   { h: "Digital health inclusion", p: "Reliable health information through Saathi on the web now, and later on WhatsApp, written in simple Sindhi, Urdu and Roman Urdu for rural women and young people.", img: "/media/women-phones.jpg", alt: "Women sitting together on the floor, each reading health information on a mobile phone" },
-  { h: "HIV, AIDS and TB awareness", p: "Clear facts that replace myths, encouragement to test early, and language that never shames people living with HIV or TB.", img: "/media/clip-0773.jpg", alt: "A health worker reviewing a chest X-ray" },
+  { h: "HIV/AIDS & TB awareness", p: "Addressing misinformation, encouraging early health-seeking behaviour, promoting prevention, and challenging stigma and discrimination against people affected by HIV and TB.", img: "/media/clip-0773.jpg", alt: "A health worker reviewing a chest X-ray" },
   { h: "Women's and adolescent health", p: "Open, private conversations about periods, puberty, hygiene, reproductive health, nutrition and wellbeing.", img: "/media/clip-0775.jpg", alt: "Women waiting to be called at a clinic" },
   { h: "Climate, community and health", p: "How floods, extreme heat, unsafe water and displacement affect families' health, and what helps.", img: "/media/clip-0785.jpg", alt: "Families waiting in the heat outside a hospital" },
 ];
