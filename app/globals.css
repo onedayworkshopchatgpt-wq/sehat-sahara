@@ -45,6 +45,8 @@ body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--b); overfl
 h1, h2, h3 { font-family: var(--h); letter-spacing: -.02em; text-wrap: balance; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+/* The chat input shows focus on its rounded box (focus-within ring), not on the bare textarea */
+#saathi-input:focus-visible { outline: none; }
 [dir=rtl] body, [dir=rtl] { font-family: var(--font-naskh), var(--b); }
 .font-sd { font-family: var(--font-naskh), serif; }
 .font-ur { font-family: var(--font-nastaliq), serif; line-height: 2.1; }

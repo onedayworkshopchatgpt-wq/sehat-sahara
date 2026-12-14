@@ -33,7 +33,7 @@ export default async function SaathiPage({ params }: { params: Promise<{ locale:
           <p className="mt-6 text-[15px] text-mute">Read how we handle data in our <Link href="/privacy" className="underline text-tint font-bold">privacy policy</Link>.</p>
           </EnglishOnly>
         </div>
-        <Chat />
+        <div className="order-first lg:order-none"><Chat /></div>
       </div>
     </section>
   );

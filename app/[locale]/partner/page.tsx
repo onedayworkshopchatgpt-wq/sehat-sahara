@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
 import Reveal from "@/components/ui/Reveal";
@@ -16,16 +17,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const AREAS = [
-  { n: "01", h: "Build Saathi responsibly", p: "A reviewed health model, safety testing, WhatsApp and voice access, and Sindhi content checked by native speakers and clinicians.", tag: "pilot" as const },
-  { n: "02", h: "Women's and adolescent health education", p: "Learning sessions led by women facilitators on periods, puberty, nutrition and wellbeing, plus HIV and TB stigma reduction.", tag: "planned" as const },
-  { n: "03", h: "Camps, referrals and evidence", p: "Community health camps with qualified providers, referral partnerships, and monitoring and evaluation so results can be checked.", tag: "planned" as const },
+  { n: "01", h: "Development and responsible deployment of Saathi AI", img: "/media/women-phones.jpg", alt: "Women reading health information on their phones", tag: "pilot" as const },
+  { n: "02", h: "Sindhi-language health content and accessibility", img: "/media/community-session.jpg", alt: "A community health session with women in Sindh", tag: "planned" as const },
+  { n: "03", h: "Rural women's and adolescent health education", img: "/media/women-health-session.jpg", alt: "Women in a menstrual health session", tag: "planned" as const },
+  { n: "04", h: "Community health camps and professional referral partnerships", img: "/media/clip-0776.jpg", alt: "A woman doctor seeing women patients at a hospital in Sindh", tag: "planned" as const },
+  { n: "05", h: "HIV and TB awareness and stigma-reduction initiatives", img: "/media/clip-0773.jpg", alt: "A health worker reviewing a chest X-ray", tag: "planned" as const },
+  { n: "06", h: "Monitoring, evaluation and health impact research", img: "/media/clip-0767.jpg", alt: "Patient registration at a hospital front desk", tag: "planned" as const },
 ];
 
 const WHY = [
-  ["Local ownership", "The work starts from the realities of rural Sindh and is led by young people from there."],
-  ["AI for inclusion", "Technology lowers the barrier to information. It does not replace healthcare."],
-  ["Stigma-aware", "We work on the social barriers that standard campaigns often miss."],
-  ["Built to adapt", "Digital access, local-language learning and camps can be adapted for other regions."],
+  ["Local ownership", "Our work begins with the realities of rural communities in Sindh."],
+  ["Technology for inclusion", "AI is used to reduce information barriers, not to replace human healthcare."],
+  ["Women-centred design", "Women and girls are active participants in shaping health knowledge and access."],
+  ["Stigma-sensitive innovation", "We address social barriers that conventional information campaigns may overlook."],
+  ["Scalable model", "The combination of digital access, local-language learning and community health camps can be adapted to other underserved regions."],
+  ["Partnership-led delivery", "We aim to work with health professionals, public institutions, research partners and community organisations."],
 ];
 
 const FAQ: { q: string; a: string; s: "live" | "planned" | "pilot" | "demo" }[] = [
@@ -41,27 +47,29 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
   return (
     <>
       <EnglishOnly>
-      <PageHead eyebrow="Partner with us" title="Invest in a different approach to community health." lede="We are looking for funders, health providers, researchers and volunteers who believe that care starts with knowledge, dignity and trust." />
+      <PageHead eyebrow="Partner with us" title="Invest in a different approach to community health." lede="Sehat Sahara AI offers partners an opportunity to support a locally rooted health innovation model that combines technology, preventive education and community trust." />
       </EnglishOnly>
       <LangNote />
       <EnglishOnly>
 
-      {/* THREE INVESTMENT AREAS: stacked rows with big numerals */}
+      {/* INVESTMENT AREAS: six photo cards */}
       <section className="section" aria-labelledby="inv-title">
         <div className="w">
-          <h2 id="inv-title" className="title">Three areas to invest in</h2>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <h2 id="inv-title" className="title">Areas where we welcome investment</h2>
+          <ol role="list" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {AREAS.map((a, i) => (
-              <Reveal key={a.n} delay={i * .08} className="relative rounded-[28px] border border-line bg-card p-8 flex flex-col min-h-[320px]">
-                <div className="flex items-start justify-between gap-3">
-                  <span className="font-display font-extrabold text-[64px] leading-none text-tint/25" aria-hidden="true">{a.n}</span>
-                  <Status kind={a.tag} />
+              <Reveal as="li" key={a.n} delay={(i % 3) * .08} className="group rounded-[28px] border border-line bg-card overflow-hidden flex flex-col">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image src={a.img} alt={a.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <span className="absolute top-3 start-3"><Status kind={a.tag} /></span>
                 </div>
-                <h3 className="mt-auto pt-10 font-display font-extrabold text-[24px] leading-tight">{a.h}</h3>
-                <p className="mt-3 text-mute">{a.p}</p>
+                <div className="p-6 md:p-7 flex gap-4 items-start">
+                  <span className="font-display font-extrabold text-[34px] leading-none text-tint/35" aria-hidden="true">{a.n}</span>
+                  <h3 className="font-display font-extrabold text-[20px] leading-snug">{a.h}</h3>
+                </div>
               </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -69,8 +77,8 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
       <section className="section bg-alt border-y border-line" aria-labelledby="why-title">
         <div className="w grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
           <h2 id="why-title" className="title">Why our approach matters to funders</h2>
-          <dl className="grid gap-8 sm:grid-cols-2">
-            {WHY.map(([h, p]) => <div key={h}><dt className="font-display font-bold text-[19px]">{h}</dt><dd className="mt-1 text-mute">{p}</dd></div>)}
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {WHY.map(([h, p]) => <div key={h} className="border-s-2 border-g ps-5"><dt className="font-display font-bold text-[19px]">{h}</dt><dd className="mt-1 text-mute">{p}</dd></div>)}
           </dl>
         </div>
       </section>

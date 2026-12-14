@@ -21,6 +21,15 @@ const AREAS = [
   { h: "Climate, community and health", p: "How floods, extreme heat, unsafe water and displacement affect families' health, and what helps.", img: "/media/clip-0785.jpg", alt: "Families waiting in the heat outside a hospital" },
 ];
 
+/* What people should feel able to say to Saathi */
+const VOICES = [
+  "I have a health question, but I am afraid to ask.",
+  "I do not understand HIV or TB.",
+  "I am worried about symptoms and do not know where to go.",
+  "I want to understand my reproductive health.",
+  "I need information, but I do not want to be judged.",
+];
+
 const FEATURES = [
   ["Sindhi first", "Simple language and examples people recognise, in Sindhi, Urdu and Roman Urdu."],
   ["No shame", "No labels, no moral judgement, whatever the question."],
@@ -116,6 +125,34 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* VOICES: what people should feel able to say, shown as chat bubbles */}
+      <section className="section" aria-labelledby="voices-title">
+        <div className="w grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="eyebrow">Listening first</p>
+            <h2 id="voices-title" className="title mt-4">Sehat Sahara AI brings this principle into health support.</h2>
+            <p className="mt-5 font-display font-bold text-[19px]">We want people to be able to say:</p>
+          </div>
+          <ul role="list" className="space-y-3">
+            {VOICES.map((v, i) => (
+              <Reveal as="li" key={v} delay={i * .06} className={`w-fit max-w-[92%] rounded-[22px] px-5 py-3.5 text-[17px] shadow-[0_6px_18px_rgba(16,60,40,.08)] ${i % 2 ? "ms-auto rounded-ee-md bg-[#0b5a3c] text-white" : "rounded-ss-md bg-card border border-line"}`}>
+                &ldquo;{v}&rdquo;
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+        <div className="w mt-14 grid gap-6 md:grid-cols-2">
+          <div className="rounded-[24px] bg-alt p-7 md:p-8">
+            <h3 className="font-display font-extrabold text-[22px]">How we respond</h3>
+            <p className="mt-3 text-mute text-[17px]">Our response should begin with listening, respect, accurate information and appropriate support.</p>
+          </div>
+          <div className="rounded-[24px] bg-alt p-7 md:p-8">
+            <h3 className="font-display font-extrabold text-[22px]">Faith, culture and dignity</h3>
+            <p className="mt-3 text-mute text-[17px]">This is not about challenging people&apos;s faith or cultural identity. It is about making health knowledge accessible in ways that respect people&apos;s beliefs, privacy and dignity.</p>
+          </div>
         </div>
       </section>
 
