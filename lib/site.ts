@@ -4,7 +4,7 @@ export const SITE = {
   description: "Saathi is a private, judgement-free health companion for rural Sindh, answering questions on TB, HIV, women's and adolescent health in Sindhi, Roman Urdu and English.",
   emergency: "1122",
   /* Fill these when the owner supplies them. Empty values hide the related UI. */
-  email: "",        // e.g. "info@sehatsahara.com" once the mailbox exists
+  email: "official@sehatsahara.com",
   whatsapp: "",     // e.g. "923001234567"
   reviewer: "",     // clinical reviewer's name and role
 };

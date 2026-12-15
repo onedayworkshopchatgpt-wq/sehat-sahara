@@ -31,23 +31,29 @@ export async function sendContact(_: ContactState, form: FormData): Promise<Cont
     return { status: "error", message: "Please check the highlighted fields.", fields };
   }
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {
-    // Never pretend: if email isn't connected, say so.
-    return { status: "error", message: "Our contact inbox isn't connected yet, so this message was not sent. Please try again soon." };
-  }
-
+  const { MAIL_API_TOKEN, MAIL_MAILBOX_ID, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
   const d = parsed.data;
+  const subject = `Website enquiry (${d.interest}) from ${clean(d.name)} <${clean(d.email)}>`;
+  const text = `Reply to: ${d.email}\n\nName: ${d.name}\nEmail: ${d.email}\nOrganisation: ${d.org || "-"}\nInterest: ${d.interest}\n\nMessage:\n${d.message}\n\n--\nSent from the contact form on sehatsahara.com`;
+
   try {
-    const port = Number(SMTP_PORT || 465);
-    const tx = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
-    await tx.sendMail({
-      from: `"Sehat Sahara website" <${SMTP_USER}>`,
-      to: CONTACT_TO,
-      replyTo: `"${clean(d.name)}" <${d.email}>`,
-      subject: `Website enquiry (${d.interest}) from ${clean(d.name)}`,
-      text: `Name: ${d.name}\nEmail: ${d.email}\nOrganisation: ${d.org || "-"}\nInterest: ${d.interest}\n\n${d.message}`,
-    });
+    if (MAIL_API_TOKEN && MAIL_MAILBOX_ID && CONTACT_TO) {
+      // Hostinger Mail API: a token scoped to one mailbox, so no mailbox password is stored on the server
+      const r = await fetch(`https://api.mail.hostinger.com/api/v1/mailboxes/${encodeURIComponent(MAIL_MAILBOX_ID)}/send`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${MAIL_API_TOKEN}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ to: CONTACT_TO.split(",").map(x => x.trim()), displayName: "Sehat Sahara website", subject, text }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!r.ok) throw new Error(`mail api ${r.status} ${(await r.text()).slice(0, 200)}`);
+    } else if (SMTP_HOST && SMTP_USER && SMTP_PASS && CONTACT_TO) {
+      const port = Number(SMTP_PORT || 465);
+      const tx = nodemailer.createTransport({ host: SMTP_HOST, port, secure: port === 465, auth: { user: SMTP_USER, pass: SMTP_PASS } });
+      await tx.sendMail({ from: `"Sehat Sahara website" <${SMTP_USER}>`, to: CONTACT_TO, replyTo: `"${clean(d.name)}" <${d.email}>`, subject, text });
+    } else {
+      // Never pretend: if email isn't connected, say so.
+      return { status: "error", message: "Our contact inbox isn't connected yet, so this message was not sent. Please try again soon." };
+    }
     return { status: "ok", message: "Thank you. Your message has been sent and we will reply by email." };
   } catch (e) {
     console.error("contact send failed", e instanceof Error ? e.message : e);
