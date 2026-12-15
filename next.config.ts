@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
   // Hostinger build sandbox blocks loopback sockets; run PostCSS in worker threads instead
   experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
   images: { formats: ["image/avif", "image/webp"] },
+  /* The Sindhi and Roman Urdu versions were removed: send old links to the English pages */
+  async redirects() {
+    return [
+      { source: "/sd", destination: "/", permanent: true },
+      { source: "/sd/:path*", destination: "/:path*", permanent: true },
+      { source: "/roman", destination: "/", permanent: true },
+      { source: "/roman/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

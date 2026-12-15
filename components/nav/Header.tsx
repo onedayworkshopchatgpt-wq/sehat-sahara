@@ -1,23 +1,21 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { NAV } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
-import LangSwitch from "./LangSwitch";
 import LogoMark, { AiBadge } from "@/components/brand/LogoMark";
 
 export default function Header() {
   const t = useTranslations("nav");
   const path = usePathname();
-  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const onHero = path === "/" && !scrolled && !open;
 
-  useEffect(() => { setOpen(false); }, [path, locale]);
+  useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
     on(); window.addEventListener("scroll", on, { passive: true });
@@ -56,7 +54,6 @@ export default function Header() {
 
         <div className="ms-auto xl:ms-0 flex items-center gap-1.5">
           <div className="hidden sm:flex items-center gap-1.5">
-            <LangSwitch onHero={onHero} />
             <ThemeToggle onHero={onHero} />
           </div>
           <Link href="/saathi" className={`hidden sm:inline-flex whitespace-nowrap btn !min-h-11 !px-5 !text-[15px] ${onHero ? "wt" : "p"}`}>{t("try")}</Link>
@@ -84,8 +81,7 @@ export default function Header() {
             </li>
           ))}
           <li className="pt-6"><Link href="/saathi" className="btn p w-full">{t("try")}</Link></li>
-          <li className="sm:hidden pt-6 flex items-center justify-between gap-3">
-            <LangSwitch onHero={false} />
+          <li className="sm:hidden pt-6 flex justify-end">
             <ThemeToggle onHero={false} />
           </li>
         </ul>

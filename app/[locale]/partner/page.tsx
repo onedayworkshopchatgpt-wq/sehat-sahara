@@ -5,8 +5,6 @@ import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
 import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
-import LangNote from "@/components/ui/LangNote";
-import EnglishOnly from "@/components/ui/EnglishOnly";
 import ContactForm from "@/components/sections/ContactForm";
 import { SITE } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
@@ -46,11 +44,7 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <EnglishOnly>
       <PageHead eyebrow="Partner with us" title="Invest in a different approach to community health." lede="Sehat Sahara AI offers partners an opportunity to support a locally rooted health innovation model that combines technology, preventive education and community trust." />
-      </EnglishOnly>
-      <LangNote />
-      <EnglishOnly>
 
       {/* INVESTMENT AREAS: six photo cards */}
       <section className="section" aria-labelledby="inv-title">
@@ -118,7 +112,6 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
           <div className="relative rounded-[28px] bg-card border border-line p-6 md:p-9"><ContactForm /></div>
         </div>
       </section>
-      </EnglishOnly>
     </>
   );
 }

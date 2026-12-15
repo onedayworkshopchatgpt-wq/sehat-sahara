@@ -5,8 +5,6 @@ import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
 import Reveal from "@/components/ui/Reveal";
 import CtaBand from "@/components/ui/CtaBand";
-import LangNote from "@/components/ui/LangNote";
-import EnglishOnly from "@/components/ui/EnglishOnly";
 import { STATS, TB_STUDY } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -47,11 +45,7 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <EnglishOnly>
       <PageHead eyebrow="Our work" title="Health is not always an easy conversation in Sindh." lede="Access to care is shaped by more than hospitals. Family decisions, gender norms, money, distance and the fear of being judged all decide whether someone asks for help." />
-      </EnglishOnly>
-      <LangNote />
-      <EnglishOnly>
 
       {/* REALITY: long-form prose, narrow column */}
       <section className="section" aria-labelledby="reality-title">
@@ -183,7 +177,6 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      </EnglishOnly>
       <CtaBand />
     </>
   );

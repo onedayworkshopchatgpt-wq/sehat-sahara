@@ -1,11 +1,10 @@
 import { defineRouting } from "next-intl/routing";
 
+/* The site is English only. Old /sd and /roman links are redirected in next.config.ts. */
 export const routing = defineRouting({
-  locales: ["en", "ur-Latn", "sd"],
+  locales: ["en"],
   defaultLocale: "en",
-  localePrefix: { mode: "as-needed", prefixes: { "ur-Latn": "/roman", sd: "/sd" } },
+  localePrefix: "as-needed",
 });
 
 export type Locale = (typeof routing.locales)[number];
-export const rtlLocales: Locale[] = ["sd"];
-export const localeLabels: Record<Locale, string> = { en: "English", "ur-Latn": "Roman Urdu", sd: "سنڌي" };

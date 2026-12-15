@@ -1,4 +1,3 @@
-import EnglishOnly from "@/components/ui/EnglishOnly";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,7 +19,6 @@ export default async function SaathiPage({ params }: { params: Promise<{ locale:
           <p className="eyebrow">Saathi</p>
           <h1 className="display mt-3 !text-[clamp(34px,4.2vw,54px)]">{t("title")}</h1>
           <p className="lede mt-4">{t("intro")}</p>
-          <EnglishOnly>
           <ul role="list" className="mt-8 space-y-3 text-[16px]">
             <li className="flex gap-3"><span aria-hidden="true" className="mt-2 size-2 rounded-full bg-g shrink-0" />No name or sign up needed</li>
             <li className="flex gap-3"><span aria-hidden="true" className="mt-2 size-2 rounded-full bg-g shrink-0" />The demo does not save your chat</li>
@@ -31,7 +29,6 @@ export default async function SaathiPage({ params }: { params: Promise<{ locale:
             <p className="mt-1 text-[15.5px]">It cannot diagnose, prescribe or replace a test. If someone is in danger, call <a href="tel:1122" className="font-bold underline">1122</a> now.</p>
           </div>
           <p className="mt-6 text-[15px] text-mute">Read how we handle data in our <Link href="/privacy" className="underline text-tint font-bold">privacy policy</Link>.</p>
-          </EnglishOnly>
         </div>
         <div className="order-first lg:order-none"><Chat /></div>
       </div>

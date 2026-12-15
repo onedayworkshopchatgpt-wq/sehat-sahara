@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, rtlLocales, type Locale } from "@/i18n/routing";
-import { hanken, atkinson, naskh, nastaliq } from "../fonts";
+import { routing } from "@/i18n/routing";
+import { hanken, atkinson } from "../fonts";
 import { SITE } from "@/lib/site";
 import Header from "@/components/nav/Header";
 import Footer from "@/components/nav/Footer";
@@ -37,7 +37,7 @@ const jsonLd = {
   "@graph": [
     { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png`, description: SITE.description,
       areaServed: { "@type": "AdministrativeArea", name: "Sindh, Pakistan" }, ...(SITE.email ? { email: SITE.email } : {}) },
-    { "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: SITE.url, publisher: { "@id": `${SITE.url}/#org` }, inLanguage: ["en", "ur-Latn", "sd"] },
+    { "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: SITE.url, publisher: { "@id": `${SITE.url}/#org` }, inLanguage: "en" },
   ],
 };
 
@@ -50,10 +50,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations("nav");
-  const dir = rtlLocales.includes(locale as Locale) ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning className={`${hanken.variable} ${atkinson.variable} ${naskh.variable} ${nastaliq.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${hanken.variable} ${atkinson.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <a className="skip" href="#main">{t("skip")}</a>

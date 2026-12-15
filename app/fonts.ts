@@ -18,14 +18,3 @@ export const atkinson = localFont({
     { path: "../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2", weight: "700" },
   ],
 });
-export const naskh = localFont({
-  variable: "--font-naskh", display: "swap", preload: false,
-  src: [
-    { path: "../node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2", weight: "400" },
-    { path: "../node_modules/@fontsource/noto-naskh-arabic/files/noto-naskh-arabic-arabic-700-normal.woff2", weight: "700" },
-  ],
-});
-export const nastaliq = localFont({
-  variable: "--font-nastaliq", display: "swap", preload: false,
-  src: [{ path: "../node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2", weight: "400" }],
-});

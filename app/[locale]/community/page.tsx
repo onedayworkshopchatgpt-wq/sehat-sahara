@@ -4,8 +4,6 @@ import { setRequestLocale } from "next-intl/server";
 import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import CtaBand from "@/components/ui/CtaBand";
-import LangNote from "@/components/ui/LangNote";
-import EnglishOnly from "@/components/ui/EnglishOnly";
 import FieldVideo from "@/components/ui/FieldVideo";
 import ClipStrip from "@/components/sections/ClipStrip";
 
@@ -35,7 +33,6 @@ export default async function Community({ params }: { params: Promise<{ locale: 
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <EnglishOnly>
       {/* LEAD WITH FIELD FOOTAGE: full-bleed video header */}
       <header className="relative isolate min-h-[min(78vh,720px)] flex items-end text-white overflow-hidden bg-[#04261a]">
         <div className="absolute inset-0 -z-10"><FieldVideo id="0784" label="A family walking from the hospital gate" /></div>
@@ -46,9 +43,6 @@ export default async function Community({ params }: { params: Promise<{ locale: 
           <p className="lede mt-5 !text-[#d6f1e1]">Footage from hospitals and waiting rooms in Sindh, and our plan to bring health information and qualified care closer to villages.</p>
         </div>
       </header>
-      </EnglishOnly>
-      <LangNote />
-      <EnglishOnly>
 
       <section className="section" aria-labelledby="field-title">
         <ClipStrip titleId="field-title" title="A day at the hospital" lede="The long walk in, the wait in the heat, the paperwork. Every step is a reason someone might give up before they are seen." />
@@ -102,7 +96,6 @@ export default async function Community({ params }: { params: Promise<{ locale: 
         </div>
       </section>
 
-      </EnglishOnly>
       <CtaBand />
     </>
   );

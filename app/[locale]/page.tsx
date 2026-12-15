@@ -8,8 +8,6 @@ import Hero from "@/components/hero/Hero";
 import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import CtaBand from "@/components/ui/CtaBand";
-import LangNote from "@/components/ui/LangNote";
-import EnglishOnly from "@/components/ui/EnglishOnly";
 import SaathiShowcase from "@/components/sections/SaathiShowcase";
 
 const CHIPS = ["Periods and puberty", "Reproductive health", "Mental wellbeing", "Heat and clean water", "Nutrition", "Preventive health"];
@@ -32,8 +30,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <Hero />
-      <LangNote />
-      <EnglishOnly>
       <SaathiShowcase />
 
       {/* ABOUT: mission statement beside a real photo from a community session */}
@@ -159,7 +155,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <h2 id="status-title" className="font-display font-extrabold text-[26px] flex items-center gap-3 flex-wrap">What works today <Status kind="live" /></h2>
               <ul className="mt-6 space-y-4" role="list">
                 <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 size-2 rounded-full bg-g shrink-0" /><span>Saathi web chat with demo answers on TB, HIV, periods, stress, heat and privacy</span></li>
-                <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 size-2 rounded-full bg-g shrink-0" /><span>Website in English, with Roman Urdu and Sindhi menus</span></li>
+                <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 size-2 rounded-full bg-g shrink-0" /><span>Website in English, with a private web chat that answers in Roman Urdu</span></li>
                 <li className="flex gap-3"><span aria-hidden="true" className="mt-2.5 size-2 rounded-full bg-g shrink-0" /><span>Contact form for partners and volunteers</span></li>
               </ul>
             </div>
@@ -176,7 +172,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      </EnglishOnly>
       <CtaBand />
     </>
   );

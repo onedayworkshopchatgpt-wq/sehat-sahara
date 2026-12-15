@@ -32,8 +32,6 @@
   --color-line: var(--line); --color-card: var(--card); --color-tint: var(--tint); --color-foot: var(--foot);
   --font-display: var(--font-hanken), system-ui, sans-serif;
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --font-sindhi: var(--font-naskh), serif;
-  --font-urdu: var(--font-nastaliq), serif;
   --shadow-soft: var(--sh);
   --spacing: 4px;
 }
@@ -47,9 +45,6 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 /* The chat input shows focus on its rounded box (focus-within ring), not on the bare textarea */
 #saathi-input:focus-visible { outline: none; }
-[dir=rtl] body, [dir=rtl] { font-family: var(--font-naskh), var(--b); }
-.font-sd { font-family: var(--font-naskh), serif; }
-.font-ur { font-family: var(--font-nastaliq), serif; line-height: 2.1; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--g); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
 .skip:focus { top: 12px; }
 

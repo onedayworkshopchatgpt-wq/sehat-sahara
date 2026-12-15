@@ -6,8 +6,6 @@ import PageHead from "@/components/ui/PageHead";
 import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import CtaBand from "@/components/ui/CtaBand";
-import LangNote from "@/components/ui/LangNote";
-import EnglishOnly from "@/components/ui/EnglishOnly";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -41,11 +39,7 @@ export default async function Approach({ params }: { params: Promise<{ locale: s
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <EnglishOnly>
       <PageHead eyebrow="Vision and impact" title="From a web chat to a health companion people trust." lede="We are early. This page sets out what we want the Sehat Sahara app to change, the order we plan to build it in, and how we will measure it without overstating anything." />
-      </EnglishOnly>
-      <LangNote />
-      <EnglishOnly>
 
       {/* OUTCOMES: large numbered list */}
       <section className="section" aria-labelledby="out-title">
@@ -119,7 +113,6 @@ export default async function Approach({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      </EnglishOnly>
       <CtaBand />
     </>
   );

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import LangNote from "@/components/ui/LangNote";
-import EnglishOnly from "@/components/ui/EnglishOnly";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -24,7 +22,6 @@ export default async function Privacy({ params }: { params: Promise<{ locale: st
   const h2 = "font-display font-extrabold text-[26px] mt-14 mb-4 scroll-mt-28";
   return (
     <>
-      <EnglishOnly>
       <header className="bg-alt border-b border-line">
         <div className="w py-14 md:py-20">
           <p className="eyebrow">Privacy</p>
@@ -32,9 +29,6 @@ export default async function Privacy({ params }: { params: Promise<{ locale: st
           <p className="lede mt-4">Last updated {UPDATED}. Written in plain language because privacy matters most for the people we serve.</p>
         </div>
       </header>
-      </EnglishOnly>
-      <LangNote />
-      <EnglishOnly>
       <div className="w py-14 grid gap-12 lg:grid-cols-[260px_1fr]">
         <nav aria-label="On this page" className="lg:sticky lg:top-28 self-start">
           <p className="font-display font-bold mb-3">On this page</p>
@@ -99,7 +93,6 @@ export default async function Privacy({ params }: { params: Promise<{ locale: st
           <p className="mt-10 rounded-2xl bg-alt p-5 text-[15.5px]">Saathi provides health education only. It is not a substitute for medical consultation, diagnosis, testing, treatment or emergency care. In an emergency in Pakistan, call <a href="tel:1122" className="font-bold underline">1122</a>.</p>
         </article>
       </div>
-      </EnglishOnly>
     </>
   );
 }
