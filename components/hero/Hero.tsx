@@ -114,8 +114,7 @@ export default function Hero() {
         <div className="duo">
           <figure className="arch" style={{ margin: 0 }}>
             <span className="archbg" aria-hidden="true" />
-            <Image src="/media/health-worker.png" alt="A young health worker in a green dupatta smiling at health information on her phone (illustrative image)" width={340} height={512} priority sizes="(max-width: 900px) 70vw, 340px" />
-            <span className="illus">Illustrative image</span>
+            <Image src="/media/health-worker.png" alt="A young health worker in a green dupatta smiling at health information on her phone" width={340} height={512} priority sizes="(max-width: 900px) 70vw, 340px" />
             <span className="cap"><span className="live" />{t("cap")}</span>
           </figure>
           <div className="ph3">
