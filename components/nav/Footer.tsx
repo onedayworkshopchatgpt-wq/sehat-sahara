@@ -25,8 +25,8 @@ export default async function Footer() {
         <div>
           <h2 className="font-display font-bold text-white text-base mb-3">{t("help")}</h2>
           <ul role="list" className="space-y-1">
-            <li><Link className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" href="/saathi">{n("try")}</Link></li>
-            <li><Link className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" href="/privacy">{t("privacy")}</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" href="/saathi">Meet Saathi AI</Link></li>
+            <li><Link className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" href="/privacy">Privacy Policy</Link></li>
             <li><Link className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" href="/partner#contact">{t("contact")}</Link></li>
             {SITE.email && <li><a className="inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
           </ul>

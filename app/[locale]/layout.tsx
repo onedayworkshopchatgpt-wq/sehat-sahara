@@ -7,6 +7,7 @@ import { hanken, atkinson } from "../fonts";
 import { SITE } from "@/lib/site";
 import Header from "@/components/nav/Header";
 import Footer from "@/components/nav/Footer";
+import JsonLd from "@/components/seo/JsonLd";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE.url),
-    title: { default: "Sehat Sahara AI · Saathi health companion for rural Sindh", template: "%s · Sehat Sahara AI" },
+    title: { default: "Sehat Sahara AI — Private Health Companion for Rural Sindh", template: "%s | Sehat Sahara AI" },
     description: SITE.description,
     applicationName: SITE.name,
     manifest: "/manifest.webmanifest",
@@ -31,13 +32,24 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/* Structured data for search engines: who we are and the site itself */
+/* Structured data for search engines: the exact brand name Google should show, and who we are */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/icon-512.png`, description: SITE.description,
-      areaServed: { "@type": "AdministrativeArea", name: "Sindh, Pakistan" }, ...(SITE.email ? { email: SITE.email } : {}) },
-    { "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: SITE.url, publisher: { "@id": `${SITE.url}/#org` }, inLanguage: "en" },
+    {
+      "@type": "WebSite", "@id": `${SITE.url}/#website`, url: `${SITE.url}/`,
+      name: "Sehat Sahara AI", alternateName: ["Saathi AI", "Sehat Sahara"],
+      description: SITE.description, inLanguage: "en", publisher: { "@id": `${SITE.url}/#org` },
+    },
+    {
+      "@type": "NGO", "@id": `${SITE.url}/#org`, name: "Sehat Sahara AI", alternateName: "Sehat Sahara",
+      url: `${SITE.url}/`, logo: { "@type": "ImageObject", url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
+      image: `${SITE.url}/og.jpg`, description: SITE.description,
+      areaServed: { "@type": "AdministrativeArea", name: "Sindh, Pakistan" },
+      knowsAbout: ["Tuberculosis", "HIV/AIDS", "Women's health", "Adolescent health", "Preventive healthcare"],
+      ...(SITE.email ? { email: SITE.email, contactPoint: { "@type": "ContactPoint", contactType: "general enquiries", email: SITE.email, availableLanguage: ["English", "Urdu", "Sindhi"] } } : {}),
+      ...(SITE.social.length ? { sameAs: SITE.social } : {}),
+    },
   ],
 };
 
@@ -56,7 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <a className="skip" href="#main">{t("skip")}</a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">{children}</main>

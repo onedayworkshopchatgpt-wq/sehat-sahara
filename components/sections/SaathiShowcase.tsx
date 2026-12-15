@@ -41,7 +41,7 @@ function Input() {
   return (
     <div className="mx-3 mb-2 flex items-center gap-2 rounded-full border-[1.5px] border-[#1FA67A]/55 bg-white px-1.5 py-1">
       <span className="size-7 rounded-full grid place-items-center text-[#10201a]"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg></span>
-      <span className="flex-1 text-[12px] text-[#7c8f86]">Apna sawal likhein…</span>
+      <span className="flex-1 text-[12px] text-[#56695f]">Apna sawal likhein…</span>
       <span className="size-7 rounded-full grid place-items-center text-white bg-[linear-gradient(135deg,#1FA67A,#0b5a3c)]"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
     </div>
   );
@@ -107,7 +107,7 @@ export default function SaathiShowcase() {
               </div>
             </div>
             <Input />
-            <p className="pb-3 text-center text-[9px] text-[#7c8f86]">Saathi can make mistakes and does not diagnose.</p>
+            <p className="pb-3 text-center text-[9px] text-[#56695f]">Saathi can make mistakes and does not diagnose.</p>
           </Phone>
 
           <Phone className="hidden md:flex rotate-[7deg] translate-y-10 -ms-1 opacity-95">

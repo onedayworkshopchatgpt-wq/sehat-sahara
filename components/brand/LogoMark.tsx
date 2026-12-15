@@ -21,5 +21,5 @@ export default function LogoMark({ tone = "auto", size = 34, className = "" }: {
 
 /* The "AI" badge from the wordmark: green tile with white letters (inverted on green backgrounds) */
 export function AiBadge({ onGreen = false }: { onGreen?: boolean }) {
-  return <span className={`ms-1.5 inline-flex items-center rounded-[7px] px-1.5 py-px text-[0.82em] leading-tight font-extrabold ${onGreen ? "bg-white text-[#14805c]" : "bg-[#1FA67A] text-white"}`}>AI</span>;
+  return <span className={`ms-1.5 inline-flex items-center rounded-[7px] px-1.5 py-px text-[0.82em] leading-tight font-extrabold ${onGreen ? "bg-white text-[#14805c]" : "bg-[#14805c] text-white"}`}>AI</span>;
 }

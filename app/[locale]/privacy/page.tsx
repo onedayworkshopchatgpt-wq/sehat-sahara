@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/privacy", { title: "Privacy policy", description: "How Sehat Sahara AI and Saathi handle your information: what we collect, why, how long we keep it, and your choices." });
+  return pageMeta(locale, "/privacy", { title: "Privacy Policy", description: "How Sehat Sahara AI and Saathi handle your information: what we collect, why, how long we keep it, and your choices." });
 }
 
 const UPDATED = "15 December 2026";
@@ -24,8 +25,9 @@ export default async function Privacy({ params }: { params: Promise<{ locale: st
     <>
       <header className="bg-alt border-b border-line">
         <div className="w py-14 md:py-20">
+          <div className="mb-6"><Breadcrumbs name="Privacy Policy" path="/privacy" /></div>
           <p className="eyebrow">Privacy</p>
-          <h1 className="display mt-4">Privacy policy</h1>
+          <h1 className="display mt-4">Privacy Policy</h1>
           <p className="lede mt-4">Last updated {UPDATED}. Written in plain language because privacy matters most for the people we serve.</p>
         </div>
       </header>

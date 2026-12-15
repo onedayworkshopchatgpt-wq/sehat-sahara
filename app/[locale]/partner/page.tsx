@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
 import PageHead from "@/components/ui/PageHead";
+import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
 import Status from "@/components/ui/Status";
 import ContactForm from "@/components/sections/ContactForm";
@@ -11,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/partner", { title: "Partner with us", description: "Fund or partner with Sehat Sahara AI: Saathi, Sindhi-language health content, and community health camps. Contact our team." });
+  return pageMeta(locale, "/partner", { title: "Partner With Us", description: "Fund or partner with Sehat Sahara AI: Saathi, Sindhi-language health content, and community health camps. Contact our team." });
 }
 
 const AREAS = [
@@ -44,7 +45,7 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <PageHead video="partner" eyebrow="Partner with us" title="Invest in a different approach to community health." lede="Sehat Sahara AI offers partners an opportunity to support a locally rooted health innovation model that combines technology, preventive education and community trust." />
+      <PageHead crumb={{ name: "Partner With Us", path: "/partner" }} video="partner" eyebrow="Partner With Us" title="Invest in a Different Approach to Community Health." lede="Sehat Sahara AI offers partners an opportunity to support a locally rooted health innovation model that combines technology, preventive education and community trust." />
 
       {/* INVESTMENT AREAS: six photo cards */}
       <section className="section" aria-labelledby="inv-title">
@@ -59,7 +60,7 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
                   {"illus" in a && a.illus && <span className="absolute bottom-3 end-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-display font-semibold text-white/90">Illustrative image</span>}
                 </div>
                 <div className="p-6 md:p-7 flex gap-4 items-start">
-                  <span className="font-display font-extrabold text-[34px] leading-none text-tint/35" aria-hidden="true">{a.n}</span>
+                  <span className="font-display font-extrabold text-[34px] leading-none text-tint/70" aria-hidden="true">{a.n}</span>
                   <h3 className="font-display font-extrabold text-[20px] leading-snug">{a.h}</h3>
                 </div>
               </Reveal>
@@ -78,8 +79,9 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
         </div>
       </section>
 
-      {/* FAQ: native details with status tags */}
+      {/* FAQ: native details with status tags, plus matching FAQPage structured data */}
       <section className="section" aria-labelledby="faq-title">
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
         <div className="w grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <h2 id="faq-title" className="title">Questions partners ask</h2>

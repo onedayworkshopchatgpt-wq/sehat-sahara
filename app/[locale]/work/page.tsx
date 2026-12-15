@@ -9,7 +9,7 @@ import { STATS, TB_STUDY } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/work", { title: "Our work", description: "Why health conversations are hard in rural Sindh, the evidence behind it, and the four areas Sehat Sahara AI works on." });
+  return pageMeta(locale, "/work", { title: "Our Work", description: "Why health conversations are hard in rural Sindh, the evidence behind it, and the four areas Sehat Sahara AI works on." });
 }
 
 const AREAS = [
@@ -45,7 +45,7 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <PageHead eyebrow="Our work" title="Health is not always an easy conversation in Sindh." lede="Access to care is shaped by more than hospitals. Family decisions, gender norms, money, distance and the fear of being judged all decide whether someone asks for help." video="work" />
+      <PageHead crumb={{ name: "Our Work", path: "/work" }} eyebrow="Our Work" title="Health Is Not Always an Easy Conversation in Sindh." lede="Access to care is shaped by more than hospitals. Family decisions, gender norms, money, distance and the fear of being judged all decide whether someone asks for help." video="work" />
 
       {/* REALITY: long-form prose, narrow column */}
       <section className="section" aria-labelledby="reality-title">

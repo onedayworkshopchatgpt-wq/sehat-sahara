@@ -9,7 +9,7 @@ import CtaBand from "@/components/ui/CtaBand";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return pageMeta(locale, "/approach", { title: "Vision and impact", description: "What the Sehat Sahara app should change for people, our Now, Next and Later roadmap, and how we will measure impact honestly." });
+  return pageMeta(locale, "/approach", { title: "Vision and Impact", description: "What the Sehat Sahara app should change for people, our Now, Next and Later roadmap, and how we will measure impact honestly." });
 }
 
 const OUTCOMES = [
@@ -39,7 +39,7 @@ export default async function Approach({ params }: { params: Promise<{ locale: s
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <PageHead eyebrow="Vision and impact" title="From a web chat to a health companion people trust." lede="We are early. This page sets out what we want the Sehat Sahara app to change, the order we plan to build it in, and how we will measure it without overstating anything." />
+      <PageHead crumb={{ name: "Vision and Impact", path: "/approach" }} eyebrow="Vision and Impact" title="From a Web Chat to a Health Companion People Trust." lede="We are early. This page sets out what we want the Sehat Sahara app to change, the order we plan to build it in, and how we will measure it without overstating anything." />
 
       {/* OUTCOMES: large numbered list */}
       <section className="section" aria-labelledby="out-title">

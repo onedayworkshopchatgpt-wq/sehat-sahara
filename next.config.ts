@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   /* The Sindhi and Roman Urdu versions were removed: send old links to the English pages */
   async redirects() {
     return [
+      /* One address only: www.sehatsahara.com -> sehatsahara.com */
+      { source: "/:path*", has: [{ type: "host", value: "www.sehatsahara.com" }], destination: "https://sehatsahara.com/:path*", permanent: true },
       { source: "/sd", destination: "/", permanent: true },
       { source: "/sd/:path*", destination: "/:path*", permanent: true },
       { source: "/roman", destination: "/", permanent: true },

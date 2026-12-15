@@ -34,7 +34,7 @@ export default async function Community({ params }: { params: Promise<{ locale: 
   return (
     <>
       {/* LEAD WITH FIELD FOOTAGE: full-bleed video header */}
-      <PageHead video="community" eyebrow="Community" title="Care has to reach people where they are." lede="Footage from hospitals and waiting rooms in Sindh, and our plan to bring health information and qualified care closer to villages." />
+      <PageHead crumb={{ name: "Community", path: "/community" }} video="community" eyebrow="Community" title="Care Has to Reach People Where They Are." lede="Footage from hospitals and waiting rooms in Sindh, and our plan to bring health information and qualified care closer to villages." />
 
       <section className="section" aria-labelledby="field-title">
         <ClipStrip titleId="field-title" title="A day at the hospital" lede="The long walk in, the wait in the heat, the paperwork. Every step is a reason someone might give up before they are seen." />
