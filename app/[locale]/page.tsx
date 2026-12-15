@@ -10,6 +10,7 @@ import Status from "@/components/ui/Status";
 import CtaBand from "@/components/ui/CtaBand";
 import LangNote from "@/components/ui/LangNote";
 import EnglishOnly from "@/components/ui/EnglishOnly";
+import SaathiShowcase from "@/components/sections/SaathiShowcase";
 
 const CHIPS = ["Periods and puberty", "Reproductive health", "Mental wellbeing", "Heat and clean water", "Nutrition", "Preventive health"];
 
@@ -33,6 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero />
       <LangNote />
       <EnglishOnly>
+      <SaathiShowcase />
 
       {/* ABOUT: mission statement beside a real photo from a community session */}
       <section className="section" aria-labelledby="about-title">
