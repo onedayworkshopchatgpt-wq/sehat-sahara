@@ -44,7 +44,7 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <PageHead eyebrow="Partner with us" title="Invest in a different approach to community health." lede="Sehat Sahara AI offers partners an opportunity to support a locally rooted health innovation model that combines technology, preventive education and community trust." />
+      <PageHead video="partner" eyebrow="Partner with us" title="Invest in a different approach to community health." lede="Sehat Sahara AI offers partners an opportunity to support a locally rooted health innovation model that combines technology, preventive education and community trust." />
 
       {/* INVESTMENT AREAS: six photo cards */}
       <section className="section" aria-labelledby="inv-title">
