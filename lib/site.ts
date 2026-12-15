@@ -7,8 +7,8 @@ export const SITE = {
   email: "official@sehatsahara.com",
   whatsapp: "",     // e.g. "923001234567"
   reviewer: "",     // clinical reviewer's name and role
-  /* Official social profiles (Facebook, Instagram, LinkedIn, X...). Full URLs; they feed Google's brand panel. */
-  social: [] as string[],
+  /* Official social profiles: paste full URLs (e.g. https://www.facebook.com/sehatsahara). Empty = icon shows as coming soon. */
+  socialLinks: { facebook: "", instagram: "", linkedin: "", x: "", youtube: "" },
 };
 
 export const NAV = [

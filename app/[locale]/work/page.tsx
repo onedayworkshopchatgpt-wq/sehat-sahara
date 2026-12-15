@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const AREAS = [
   { h: "Digital health inclusion", p: "Reliable health information through Saathi on the web now, and later on WhatsApp, written in simple Sindhi, Urdu and Roman Urdu for rural women and young people.", img: "/media/women-phones.jpg", alt: "Women sitting together on the floor, each reading health information on a mobile phone" },
-  { h: "HIV/AIDS & TB awareness", p: "Addressing misinformation, encouraging early health-seeking behaviour, promoting prevention, and challenging stigma and discrimination against people affected by HIV and TB.", img: "/media/hiv-tb-awareness.jpg", alt: "A woman health educator holding a poster about TB and HIV, talking with village men and women under a tree (illustrative image)", illus: true },
+  { h: "HIV/AIDS & TB awareness", p: "Addressing misinformation, encouraging early health-seeking behaviour, promoting prevention, and challenging stigma and discrimination against people affected by HIV and TB.", img: "/media/hiv-tb-awareness.jpg", alt: "A woman health educator holding a poster about TB and HIV, talking with village men and women under a tree" },
   { h: "Women's and adolescent health", p: "Open, private conversations about periods, puberty, hygiene, reproductive health, nutrition and wellbeing.", img: "/media/women-health-session.jpg", alt: "Women sitting together under a thatched shelter as a facilitator talks through menstrual health, with sanitary pads on the mat" },
   { h: "Climate, community and health", p: "How floods, extreme heat, unsafe water and displacement affect families' health, and what helps.", img: "/media/clip-0785.jpg", alt: "Families waiting in the heat outside a hospital" },
 ];
@@ -91,7 +91,6 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
               <Reveal key={a.h} className={`grid gap-8 md:gap-14 md:grid-cols-2 md:items-center`}>
                 <div className={`relative aspect-[4/3] overflow-hidden rounded-[24px] ${i % 2 ? "md:order-2" : ""}`}>
                   <Image src={a.img} alt={a.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-                  {"illus" in a && a.illus && <span className="absolute bottom-3 end-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-display font-semibold text-white/90">Illustrative image</span>}
                 </div>
                 <div>
                   <p className="font-display font-extrabold text-tint text-lg">0{i + 1}</p>

@@ -28,7 +28,17 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.webmanifest",
     openGraph: { type: "website", siteName: SITE.name, title: "Sehat Sahara AI", description: SITE.description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Sehat Sahara AI" }] },
     twitter: { card: "summary_large_image", title: "Sehat Sahara AI", description: SITE.description, images: ["/og.jpg"] },
-    icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: "/apple-icon.png",
+    },
   };
 }
 
@@ -48,7 +58,7 @@ const jsonLd = {
       areaServed: { "@type": "AdministrativeArea", name: "Sindh, Pakistan" },
       knowsAbout: ["Tuberculosis", "HIV/AIDS", "Women's health", "Adolescent health", "Preventive healthcare"],
       ...(SITE.email ? { email: SITE.email, contactPoint: { "@type": "ContactPoint", contactType: "general enquiries", email: SITE.email, availableLanguage: ["English", "Urdu", "Sindhi"] } } : {}),
-      ...(SITE.social.length ? { sameAs: SITE.social } : {}),
+      ...(Object.values(SITE.socialLinks).some(Boolean) ? { sameAs: Object.values(SITE.socialLinks).filter(Boolean) } : {}),
     },
   ],
 };

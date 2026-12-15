@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
 import LogoMark, { AiBadge } from "@/components/brand/LogoMark";
+import SocialIcons from "./SocialIcons";
 
 export default async function Footer() {
   const t = await getTranslations("footer");
@@ -12,6 +13,7 @@ export default async function Footer() {
         <div>
           <p className="font-display font-extrabold text-2xl text-white flex items-center gap-3" dir="ltr"><LogoMark tone="white" size={42} /><span className="inline-flex items-center">Sehat Sahara<AiBadge /></span></p>
           <p className="mt-3 max-w-[38ch]">{t("tag")}</p>
+          <SocialIcons />
           <p className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white/8 px-4 py-3 font-display font-bold text-white">
             <span aria-hidden="true" className="size-2 rounded-full bg-[#ff6b5b]" />{t("emergency")}
           </p>
