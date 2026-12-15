@@ -13,7 +13,9 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panelId = useId();
-  const onHero = path === "/" && !scrolled && !open;
+  /* Pages whose top section is dark (green hero or video): the bar starts transparent with white text */
+  const DARK_TOP = ["/", "/work"];
+  const onHero = DARK_TOP.includes(path) && !scrolled && !open;
 
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {

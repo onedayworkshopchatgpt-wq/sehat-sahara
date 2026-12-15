@@ -45,7 +45,7 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
   const { locale } = await params; setRequestLocale(locale);
   return (
     <>
-      <PageHead eyebrow="Our work" title="Health is not always an easy conversation in Sindh." lede="Access to care is shaped by more than hospitals. Family decisions, gender norms, money, distance and the fear of being judged all decide whether someone asks for help." />
+      <PageHead eyebrow="Our work" title="Health is not always an easy conversation in Sindh." lede="Access to care is shaped by more than hospitals. Family decisions, gender norms, money, distance and the fear of being judged all decide whether someone asks for help." video="work" />
 
       {/* REALITY: long-form prose, narrow column */}
       <section className="section" aria-labelledby="reality-title">
