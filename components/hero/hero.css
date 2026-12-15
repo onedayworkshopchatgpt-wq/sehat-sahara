@@ -87,7 +87,7 @@
 .arch .archbg{display:block;padding:0;left:0;top:0;right:0;bottom:0;position:absolute;inset:0;border-radius:999px 999px 28px 28px;background:radial-gradient(70% 55% at 50% 38%,#e4f9cf 0,#9fd760 45%,#3aa463 100%);border:6px solid rgba(255,255,255,.9);box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .arch img{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:112%;height:auto;max-width:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25));border-radius:0 0 22px 22px}
 .arch .cap{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(4,32,19,.82);color:#fff;font:700 13px var(--h);padding:6px 12px;border-radius:10px;display:inline-flex;gap:8px;align-items:center}
-.arch>span:not(.archbg):not(.cap){display:none}
+.arch>span:not(.archbg):not(.cap):not(.illus){display:none}
 .scr3 .msgs2{min-height:0}
 .demo-tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 11.5px var(--h);color:var(--tint);background:light-dark(#e6f5ec,#173a28);padding:4px 9px;border-radius:999px}
 .inp3{width:calc(100% - 20px);cursor:pointer;font:inherit;text-align:left;display:flex;align-items:center;gap:8px;margin:0 10px 8px;padding:6px 6px 6px 14px;border-radius:999px;background:light-dark(#fff,#13261d);border:1px solid var(--line);font-size:13.5px;color:var(--mute);min-height:42px}
@@ -120,3 +120,5 @@
 @keyframes bob{50%{transform:translate(-50%,-8px)}}
 .hero{margin-top:-80px;padding-top:80px;position:relative;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.hb .w>div:first-child>*,.hb h1>span,.hb .duo{opacity:1!important;transform:none!important;animation:none!important}}
+.arch .illus{position:absolute;left:auto;bottom:auto;right:14px;top:14px;z-index:2;font:600 10.5px var(--h);color:rgba(255,255,255,.85);background:rgba(4,32,19,.45);padding:3px 8px;border-radius:999px}
+.arch>span.illus{display:inline-block}

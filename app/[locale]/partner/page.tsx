@@ -22,7 +22,7 @@ const AREAS = [
   { n: "03", h: "Rural women's and adolescent health education", img: "/media/women-health-session.jpg", alt: "Women in a menstrual health session", tag: "planned" as const },
   { n: "04", h: "Community health camps and professional referral partnerships", img: "/media/clip-0776.jpg", alt: "A woman doctor seeing women patients at a hospital in Sindh", tag: "planned" as const },
   { n: "05", h: "HIV and TB awareness and stigma-reduction initiatives", img: "/media/clip-0773.jpg", alt: "A health worker reviewing a chest X-ray", tag: "planned" as const },
-  { n: "06", h: "Monitoring, evaluation and health impact research", img: "/media/clip-0767.jpg", alt: "Patient registration at a hospital front desk", tag: "planned" as const },
+  { n: "06", h: "Monitoring, evaluation and health impact research", img: "/media/research-interview.jpg", alt: "A researcher with a tablet interviewing a woman outside her home (illustrative image)", illus: true, tag: "planned" as const },
 ];
 
 const WHY = [
@@ -62,6 +62,7 @@ export default async function Partner({ params }: { params: Promise<{ locale: st
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image src={a.img} alt={a.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   <span className="absolute top-3 start-3"><Status kind={a.tag} /></span>
+                  {"illus" in a && a.illus && <span className="absolute bottom-3 end-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-display font-semibold text-white/90">Illustrative image</span>}
                 </div>
                 <div className="p-6 md:p-7 flex gap-4 items-start">
                   <span className="font-display font-extrabold text-[34px] leading-none text-tint/35" aria-hidden="true">{a.n}</span>

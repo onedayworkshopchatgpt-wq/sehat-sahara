@@ -133,8 +133,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <p className="mt-2 max-w-[42ch] text-[#d6f1e1]">A cough for more than two weeks is a reason to test. TB is curable, and testing is often free at government centres.</p>
               </div>
             </Reveal>
-            <Reveal delay={.08} className="relative overflow-hidden rounded-[28px] min-h-[380px] flex bg-[#0b3d22] text-white">
-              <div aria-hidden="true" className="absolute -end-16 -top-16 size-72 rounded-full border-[28px] border-lime/25" />
+            <Reveal delay={.08} className="group relative overflow-hidden rounded-[28px] min-h-[380px] flex bg-[#0b3d22] text-white">
+              <Image src="/media/women-talking.jpg" alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#04261a] via-[#04261a]/60 to-transparent" />
+              <span className="absolute top-4 end-4 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-display font-semibold text-white/90">Illustrative image</span>
               <div className="relative mt-auto p-7 md:p-9">
                 <h3 className="font-display font-extrabold text-[32px]">HIV and AIDS</h3>
                 <p className="mt-2 max-w-[42ch] text-[#d6f1e1]">HIV does not spread by sharing food or a hug. Testing is confidential, and with treatment people live long, healthy lives.</p>
